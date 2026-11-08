@@ -296,7 +296,7 @@ local function MakeErrorGui(MessageTitle, Message, Extra)
 
     local ErrorGuiDiscordButton = obj6.MouseButton1Click:Connect(function()
         if setclipboard then
-            setclipboard("https://discord.gg/bNWWpqFZbP")
+            setclipboard("https://discord.gg/782gpXHVvd")
             game:GetService("StarterGui"):SetCore("SendNotification", {
                 Title = "Copied!",
                 Text = "The invite to the discord has been copied to your devices clipboard!",
@@ -491,9 +491,9 @@ end
 
 SetGlobal("setting up auto execute")
 if EF.Queue then
-    local FileName = "JDRS/AutoExecute"
+    local FileName = "AVH/AutoExecute"
     if isfile(FileName) then
-        EF.Queue([[loadstring(game:HttpGet("https://raw.githubusercontent.com/justdoingrandomstuff/World-Zero/main/autofarm"))()]])
+        EF.Queue([[loadstring(game:HttpGet("https://raw.githubusercontent.com/arveliohub/World-Zero/main/autofarm"))()]])
         SV.AlreadyQueued = true
     end
 end
@@ -505,8 +505,8 @@ end
 
 SetGlobal("checking for tabs to skip loading")
 do
-    local FileName = "JDRS/SkipTabs"
-    if isfile(FileName) and isfile("JDRS/saved_configs/settings/autoload.txt") then
+    local FileName = "AVH/SkipTabs"
+    if isfile(FileName) and isfile("AVH/saved_configs/settings/autoload.txt") then
         for Index, Tab in pairs(HttpService:JSONDecode(readfile(FileName))) do
             SV[Tab] = true
         end
@@ -611,24 +611,24 @@ local Locations = {
 }
 if Locations.MainMenu[StringPlaceID] then
     IsMainMenu = true
-    print("JDRS: player in main menu")
+    print("AVH: player in main menu")
 elseif Locations.WorldHubs[StringPlaceID] then
     IsWorld = true
-    print("JDRS: player in lobby")
+    print("AVH: player in lobby")
 elseif Locations.Dungeons[StringPlaceID] then
     IsDungeon = true
-    print("JDRS: player in dungeon")
+    print("AVH: player in dungeon")
 elseif Locations.Towers[StringPlaceID] then
     IsDungeon = true
     IsTower = true
-    print("JDRS: player in tower")
+    print("AVH: player in tower")
 elseif Locations.EventDungeons[StringPlaceID] then
     IsEventDungeon = true
     IsDungeon = true
-    print("JDRS: player is in event dungeon")
+    print("AVH: player is in event dungeon")
 else
     IsWorld = true
-    print("JDRS: cannot determine where player is located... placeid: " ..StringPlaceID)
+    print("AVH: cannot determine where player is located... placeid: " ..StringPlaceID)
 end
 
 -- || FIND CURRENT DUNGEON AND DELETE TABLE ||
@@ -664,7 +664,7 @@ local function SaveErrorToFile(ErrorLocation, ErrorMessage, ExtraInfo)
     ErrorLocation = tostring(ErrorLocation)
     ErrorMessage = tostring(ErrorMessage)
     ExtraInfo = tostring(ExtraInfo)
-    local ErrorFileName = "JDRS_script_error.txt"
+    local ErrorFileName = "AVH_script_error.txt"
     appendfile(ErrorFileName, string.format(
         "Error: %*\nLocation: %*Extra info: %*\nDate: %*\n\n",
         ErrorMessage, ErrorLocation, ExtraInfo, os.date()
@@ -675,13 +675,13 @@ end
 SetGlobal("identifying executor")
 do
     local Success, Result = pcall(function()
-        print("JDRS: player is using", EF.ExecutorName, EF.ExecutorVersion)
+        print("AVH: player is using", EF.ExecutorName, EF.ExecutorVersion)
     end)
     if not Success then
         if not EF.GetExecutor then
-            print("JDRS: couldn't identify executor, identity function missing.")
+            print("AVH: couldn't identify executor, identity function missing.")
         else
-            print("JDRS: couldn't identify executor,", Result)
+            print("AVH: couldn't identify executor,", Result)
         end
     end
 end
@@ -689,7 +689,7 @@ end
 SetGlobal("setting up ignore file download dates")
 do
     local Success, Result = pcall(function()
-        local FileName = "JDRS/ignore/DD"
+        local FileName = "AVH/ignore/DD"
         if not isfile(FileName) then
             writefile(FileName, HttpService:JSONEncode(
                 {
@@ -711,8 +711,8 @@ local function SaveScriptToFiles(Link, File, Version, DeleteFile)
     local FileData
     local Success, Result = pcall(function()
         if isfile and writefile and readfile then
-            local DownloadDates = HttpService:JSONDecode(readfile("JDRS/ignore/DD"))
-            local FileName = "JDRS/ignore/" ..File
+            local DownloadDates = HttpService:JSONDecode(readfile("AVH/ignore/DD"))
+            local FileName = "AVH/ignore/" ..File
             if DeleteFile and isfile(FileName) then
                 delfile(FileName)
             end
@@ -725,7 +725,7 @@ local function SaveScriptToFiles(Link, File, Version, DeleteFile)
                     if not DownloadError then
                         DownloadDates[File].T = os.time()+86400
                         DownloadDates[File].V = Version
-                        writefile("JDRS/ignore/DD", HttpService:JSONEncode(DownloadDates))
+                        writefile("AVH/ignore/DD", HttpService:JSONEncode(DownloadDates))
                         break
                     end
                     warn("writefile() failed or data was corrupted, trying again in 2 seconds\nReason: " ..tostring(DownloadError))
@@ -1055,7 +1055,7 @@ local function MobScanner()
                     IsAliveMobs += 1
                     if Mob.Parent and Mob.Parent == Workspace.Characters then
                         if IsDebug then
-                            warn("JDRS:", Mob, "(is a player)")
+                            warn("AVH:", Mob, "(is a player)")
                         end
                         IsAliveMobs -= 1
                         return
@@ -1065,7 +1065,7 @@ local function MobScanner()
                     end
                     if FakeMobs[MobName] then
                         if IsDebug then
-                            warn("JDRS:", Mob, "(fake mob)")
+                            warn("AVH:", Mob, "(fake mob)")
                         end
                         IsAliveMobs -= 1
                         return
@@ -1074,7 +1074,7 @@ local function MobScanner()
                         local BlockerHitbox = Mob:FindFirstChild("Part") or Mob:FindFirstChild("Base") or Mob:FindFirstChild("hitbox") or Mob:FindFirstChild("Hitbox") or Mob:FindFirstChild("EasterGiantEgg") or Mob:FindFirstChild("Collider") or Mob:FindFirstChild("HumanoidRootPart")
                         if not BlockerHitbox then
                             if IsDebug then
-                                warn("JDRS:", MobName, "(blocker has no target part)")
+                                warn("AVH:", MobName, "(blocker has no target part)")
                             end
                             IsAliveMobs -= 1
                             return
@@ -1082,7 +1082,7 @@ local function MobScanner()
                         BlockerHitbox.Name = "Collider"
                         ISV.MobTable[Mob] = {IsBlocker = true}
                         if IsDebug then
-                            print("JDRS:", MobName, "(added, blocker)")
+                            print("AVH:", MobName, "(added, blocker)")
                         end
                         return
                     end
@@ -1092,7 +1092,7 @@ local function MobScanner()
                         repeat
                             if time() > AllocatedLoadTime then
                                 if ISV.Debug then
-                                    warn("JDRS:", MobName, "(exceeded load time)")
+                                    warn("AVH:", MobName, "(exceeded load time)")
                                 end
                                 break
                             end
@@ -1102,7 +1102,7 @@ local function MobScanner()
 
                         if MobData and (MobData.IsHunterPet or MobData.CanAttackMobs or MobData.CanAttackEntities) then
                             if IsDebug then
-                                warn("JDRS:", MobName, "(familiar or summon)")
+                                warn("AVH:", MobName, "(familiar or summon)")
                             end
                             IsAliveMobs -= 1
                             return
@@ -1121,7 +1121,7 @@ local function MobScanner()
 
                         if DelayBosses[MobName] then
                             if IsDebug then
-                                print("JDRS:", MobName, "(prevent stuck)")
+                                print("AVH:", MobName, "(prevent stuck)")
                             end
                             task.wait(1)
                         end
@@ -1129,7 +1129,7 @@ local function MobScanner()
                         if PriorityMobs[MobName] then
                             ISV.MobTable[Mob] = {Priority = true}
                             if IsDebug then
-                                print("JDRS:", MobName, "(added, priority)")
+                                print("AVH:", MobName, "(added, priority)")
                             end
                             return
                         end
@@ -1137,23 +1137,23 @@ local function MobScanner()
                             if MobData.Invincible then
                                 ISV.MobTable[Mob] = {Invincible = true}
                                 if IsDebug then
-                                    print("JDRS:", MobName, "(added, invincible)")
+                                    print("AVH:", MobName, "(added, invincible)")
                                 end
                             else
                                 ISV.MobTable[Mob] = {}
                                 if IsDebug then
-                                    print("JDRS:", MobName, "(added)")
+                                    print("AVH:", MobName, "(added)")
                                 end
                             end
                         else
                             ISV.MobTable[Mob] = {NoData = true}
                             if IsDebug then
-                                print("JDRS:", MobName, "(added, no mob data)")
+                                print("AVH:", MobName, "(added, no mob data)")
                             end
                         end
                     else
                         if IsDebug then
-                            warn("JDRS:", MobName, "(didn't add, no parent)")
+                            warn("AVH:", MobName, "(didn't add, no parent)")
                         end
                         IsAliveMobs -= 1
                         return
@@ -1169,7 +1169,7 @@ local function MobScanner()
                         ISV.MobTable[Mob] = nil
                         IsAliveMobs -= 1
                         if ISV.Debug then
-                            warn("JDRS:", Name, "(died)")
+                            warn("AVH:", Name, "(died)")
                         end
                     end
                 end)
@@ -1196,7 +1196,7 @@ local function MobScanner()
                         end
                         if not Mob.Parent then
                             if ISV.Debug then
-                                warn("JDRS:", Mob.Name, "(no parent)")
+                                warn("AVH:", Mob.Name, "(no parent)")
                             end
                             TableReference[Mob] = nil
                             IsAliveMobs -= 1
@@ -1206,7 +1206,7 @@ local function MobScanner()
                         local Health = HealthProperties and HealthProperties:FindFirstChild("Health")
                         if Health and Health.Value == 0 then
                             if ISV.Debug then
-                                warn("JDRS:", Mob.Name, "(zero health)")
+                                warn("AVH:", Mob.Name, "(zero health)")
                             end
                             TableReference[Mob] = nil
                             IsAliveMobs -= 1
@@ -1285,7 +1285,7 @@ local function MobScanner()
                     IsAliveMobs += 1
                     if Mob.Parent and Mob.Parent == Workspace.Characters then
                         if IsDebug then
-                            warn("JDRS:", Mob, "(is a player)")
+                            warn("AVH:", Mob, "(is a player)")
                         end
                         IsAliveMobs -= 1
                         return
@@ -1295,7 +1295,7 @@ local function MobScanner()
                     end
                     if FakeMobs[MobName] then
                         if IsDebug then
-                            warn("JDRS:", Mob, "(fake mob)")
+                            warn("AVH:", Mob, "(fake mob)")
                         end
                         IsAliveMobs -= 1
                         return
@@ -1308,21 +1308,21 @@ local function MobScanner()
                         BlockerHitbox.Name = "Collider"
                         ISV.MobTable[Mob] = {IsBlocker = true}
                         if IsDebug then
-                            print("JDRS:", MobName, "(added, blocker)")
+                            print("AVH:", MobName, "(added, blocker)")
                         end
                         return
                     end
                     if Mob.Parent then
                         if Summons[MobName] then
                             if IsDebug then
-                                warn("JDRS:", MobName, "(summon)")
+                                warn("AVH:", MobName, "(summon)")
                             end
                             IsAliveMobs -= 1
                             return
                         end
                         if DontAttackBosses[MobName] then
                             if IsDebug then
-                                warn("JDRS:", MobName, "(bad boss)")
+                                warn("AVH:", MobName, "(bad boss)")
                             end
                             IsAliveMobs -= 1
                             return
@@ -1330,7 +1330,7 @@ local function MobScanner()
                         local FromSpawnPart = Mob:WaitForChild("FromSpawnPart", 2)
                         if FromSpawnPart and FromSpawnPart.Value and FakeSpawnParts[tostring(FromSpawnPart.Value)] then
                             if IsDebug then
-                                warn("JDRS:", MobName, "(fake mob)")
+                                warn("AVH:", MobName, "(fake mob)")
                             end
                             IsAliveMobs -= 1
                             return
@@ -1339,7 +1339,7 @@ local function MobScanner()
                         local Owner = MobProperties and MobProperties:WaitForChild("Owner", 2)
                         if Owner and Owner.Value then
                             if IsDebug then
-                                warn("JDRS:", MobName, "(familiar)")
+                                warn("AVH:", MobName, "(familiar)")
                             end
                             IsAliveMobs -= 1
                             return
@@ -1357,13 +1357,13 @@ local function MobScanner()
                         if PriorityMobs[MobName] then
                             ISV.MobTable[Mob] = {Priority = true}
                             if IsDebug then
-                                print("JDRS:", MobName, "(priority)")
+                                print("AVH:", MobName, "(priority)")
                             end
                             return
                         end
                         ISV.MobTable[Mob] = {}
                         if IsDebug then
-                            print("JDRS:", MobName, "(added)")
+                            print("AVH:", MobName, "(added)")
                         end
                     end
                 end
@@ -1377,7 +1377,7 @@ local function MobScanner()
                         ISV.MobTable[Mob] = nil
                         IsAliveMobs -= 1
                         if ISV.Debug then
-                            warn("JDRS:", Name, "(died)")
+                            warn("AVH:", Name, "(died)")
                         end
                     end
                 end)
@@ -1404,7 +1404,7 @@ local function MobScanner()
                             TableReference[Mob] = nil
                             IsAliveMobs -= 1
                             if ISV.Debug then
-                                warn("JDRS:", Mob.Name, "(no parent)")
+                                warn("AVH:", Mob.Name, "(no parent)")
                             end
                             continue
                         end
@@ -1414,7 +1414,7 @@ local function MobScanner()
                             TableReference[Mob] = nil
                             IsAliveMobs -= 1
                             if ISV.Debug then
-                                warn("JDRS:", Mob.Name, "(zero health)")
+                                warn("AVH:", Mob.Name, "(zero health)")
                             end
                             continue
                         end
@@ -1549,7 +1549,7 @@ local function RejoinLastDungeon(DoRejoin)
         return
     end
     local Success, Result = pcall(function()
-        local RejoinFileName = "JDRS/" ..PlayerName.. "_Rejoin"
+        local RejoinFileName = "AVH/" ..PlayerName.. "_Rejoin"
         if isfile(RejoinFileName) then
             SV.CreatingRejoinFile = true
             local RejoinData = nil
@@ -1852,7 +1852,7 @@ local function GetDungeonImage()
         if ISV.MissionId == 43 then
             ImageID = tonumber("15046578670")
         end
-        local ImageFile = "JDRS/DungeonImages"
+        local ImageFile = "AVH/DungeonImages"
         if not isfile(ImageFile) then
             local ReturnedImage = game:HttpGet(("https://thumbnails.roblox.com/v1/assets?assetIds="..ImageID.."&size=420x420&format=Png"))
             ReturnedImage = HttpService:JSONDecode(ReturnedImage).data[1]
@@ -2220,14 +2220,14 @@ local function BuyFromLocalShop(ShopData, PurchaseData)
     local ItemPrice = PurchaseData.CoinPrice
     if IsDebug then
         print(string.format(
-            "JDRS: attempting to buy %* (%*) for %*",
+            "AVH: attempting to buy %* (%*) for %*",
             ItemName, Item, ItemPrice
         ))
     end
     if not (Item and ItemPrice and ItemName) then
         if IsDebug then
             warn(string.format(
-                "JDRS: purchase failed, do these variables exist?\nItem name: %*\nInternal name: %*\nItem price: %*",
+                "AVH: purchase failed, do these variables exist?\nItem name: %*\nInternal name: %*\nItem price: %*",
                     ItemName, Item, ItemPrice
             ))
         end
@@ -2238,7 +2238,7 @@ local function BuyFromLocalShop(ShopData, PurchaseData)
     if not (Coins and BuyLocal) then
         if IsDebug then
             warn(string.format(
-                "JDRS: purchase failed, do these variables exist?\nRemote path: %*\nCurrency path: %*",
+                "AVH: purchase failed, do these variables exist?\nRemote path: %*\nCurrency path: %*",
                     BuyLocal and BuyLocal:GetFullName() or nil,
                     Coins and string.gsub(Coins:GetFullName(), PlayerName, "LocalPlayer") or "does player have currency "..tostring(Currency).."?"
             ))
@@ -2249,7 +2249,7 @@ local function BuyFromLocalShop(ShopData, PurchaseData)
     if not (CoinCount and tonumber(CoinCount.Value) >= ItemPrice) then
         if IsDebug then
             warn(string.format(
-                "JDRS: player doesn't have enough for %* (%*).\nItem costs %*, but player has %*",
+                "AVH: player doesn't have enough for %* (%*).\nItem costs %*, but player has %*",
                 ItemName, Item, ItemPrice, CoinCount and CoinCount.Value or nil
             ))
         end
@@ -2835,7 +2835,7 @@ local function ItemSellCheck(NewItem, ManualSell) -- only called NewItem because
         if Count or Locked or Favorited or GiftWrap then
             if IsDebug then
                 print(string.format(
-                    "JDRS: Didn't sell %*, %*",
+                    "AVH: Didn't sell %*, %*",
                     NewItem, Count or Locked or Favorited or GiftWrap
                 ))
             end
@@ -2845,7 +2845,7 @@ local function ItemSellCheck(NewItem, ManualSell) -- only called NewItem because
 
         if not NewItem or not NewItem.Name then
             if IsDebug then
-                print("JDRS: item had no name")
+                print("AVH: item had no name")
             end
             SellItemCheck = SellItemCheck - 1
             return
@@ -2856,7 +2856,7 @@ local function ItemSellCheck(NewItem, ManualSell) -- only called NewItem because
         if XP and not SV.IncludePets then
             if IsDebug then
                 print(string.format(
-                    "JDRS: didn't sell %*, pet",
+                    "AVH: didn't sell %*, pet",
                     NewItem
                 ))
             end
@@ -2870,7 +2870,7 @@ local function ItemSellCheck(NewItem, ManualSell) -- only called NewItem because
             if not SV.IncludeCharms then
                 if IsDebug then
                     print(string.format(
-                        "JDRS: didn't sell %*, charm",
+                        "AVH: didn't sell %*, charm",
                         NewItem
                     ))
                 end
@@ -2885,7 +2885,7 @@ local function ItemSellCheck(NewItem, ManualSell) -- only called NewItem because
             if ItemRarity == 7 then
                 if IsDebug then
                     print(string.format(
-                        "JDRS: didn't sell %*, Zero Gear",
+                        "AVH: didn't sell %*, Zero Gear",
                         NewItem
                     ))
                 end
@@ -3095,7 +3095,7 @@ end
 
 SetGlobal("getting obsidian Library")
 if SV.BadExecutor then
-    Library = SaveScriptToFiles("https://raw.githubusercontent.com/justdoingrandomstuff/old_obsidian_library/main/old_library", "L", 1)
+    Library = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/old_obsidian_library/main/old_library", "L", 1)
 else
     Library = SaveScriptToFiles("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/Library.lua", "L", 1)
 end
@@ -3106,7 +3106,7 @@ Toggles = Library.Toggles
 SetGlobal("creating window")
 local Window = Library:CreateWindow({
     Title = "World Zero",
-    Footer = "Script made by: justdoingrandomstuff",
+    Footer = "Script made by: arveliohub (original by justdoingrandomstuff)",
     Icon = 17210785932,
     NotifySide = "Right",
     AutoShow = true,
@@ -4961,7 +4961,7 @@ ThirdTab:AddButton({
     Tooltip = "The invite will be copied to your devices clipboard!",
     Func = function()
         local Success, Result = pcall(function()
-            setclipboard("https://discord.gg/bNWWpqFZbP")
+            setclipboard("https://discord.gg/782gpXHVvd")
         end)
         if not Success then
             Library:Notify("Your executor doesn't allow this", 5)
@@ -5017,7 +5017,7 @@ FirstTab:AddDropdown("UnloadTabDropdown", {
                 for Tab in ChangedValue do
                     table.insert(TabsToUnload, tostring(Tab))
                 end
-                writefile("JDRS/SkipTabs", HttpService:JSONEncode(TabsToUnload))
+                writefile("AVH/SkipTabs", HttpService:JSONEncode(TabsToUnload))
             end
             LastUpdated = nil
         end
@@ -5028,12 +5028,12 @@ FirstTab:AddButton({
     Text = "Stop script from executing",
     Func = function()
         print("running delete")
-        local FileName = "JDRS/AutoExecute"
+        local FileName = "AVH/AutoExecute"
         if isfile(FileName) then
             delfile(FileName)
         end
         if EF.ClearQueue then
-            Library:Notify("Script will not be ran when you teleport. Hopefully you enjoyed using it without encountering any issues!\n -JDRS", 10)
+            Library:Notify("Script will not be ran when you teleport. Hopefully you enjoyed using it without encountering any issues!\n -AVH", 10)
             EF.ClearQueue()
         end
     end
@@ -5045,7 +5045,7 @@ FirstTab:AddButton({
     Func = function()
         KillSwitch = true
         CleanUpScript(true)
-        print("JDRS: script has been unloaded")
+        print("AVH: script has been unloaded")
     end
 })
         SecondTab:AddLabel("These options should only be used when attempting to report issues with the script, they are intentionally vague as I know what they are referring to.", true)
@@ -5073,11 +5073,11 @@ FirstTab:AddButton({
                 end
                 local TargetMob = CurrentMob
                 if not TargetMob then
-                    print("JDRS: no mob is a target")
+                    print("AVH: no mob is a target")
                     return
                 end
                 local TargetMobReference = ISV.MobTable[TargetMob]
-                local MobString = "JDRS: current target is " .. TargetMob.Name
+                local MobString = "AVH: current target is " .. TargetMob.Name
                 if TargetMobReference then
                     if TargetMobReference.Invincible then
                         MobString = MobString .. " (invincible)"
@@ -5105,7 +5105,7 @@ FirstTab:AddButton({
                     warn("No mobs are being targeted, not in dungeon.")
                     return
                 end
-                local MobString = "JDRS current mobs: " ..tostring(IsAliveMobs).. "\n"
+                local MobString = "AVH current mobs: " ..tostring(IsAliveMobs).. "\n"
                 for Mob, Info in ISV.MobTable do
                     MobString = MobString .. tostring(Mob)
                     if Info.Invincible then
@@ -5138,7 +5138,7 @@ FirstTab:AddButton({
                     warn("No objects are being teleported, not in dungeon.")
                     return
                 end
-                local ObjString = "JDRS current objects:\n"
+                local ObjString = "AVH current objects:\n"
                 for Part, Info in TeleportParts do
                     ObjString = ObjString .. string.format(
                         "%* %*Path: %*\n",
@@ -5909,7 +5909,7 @@ if not IsMainMenu then
                     KillSwitch = true
                     Library:Notify("Prestiging...", 5)
                     task.wait(5)
-                    local PrestigeFile = "JDRS/" ..LocalPlayer.Name.. "_Prestige.txt"
+                    local PrestigeFile = "AVH/" ..LocalPlayer.Name.. "_Prestige.txt"
                     if isfile(PrestigeFile) and StringPlaceID == "4310463616" and not IsDungeon then
                         delfile(PrestigeFile)
                         Remotes:WaitForChild("Profile_Prestige"):FireServer()
@@ -6958,14 +6958,14 @@ end -- for unloaded discord tab
 
 if not SV.ConfigurationTab then -- for unloaded config tab
 Toggles.AutoScriptToggle:OnChanged(function(ChangedValue) -- inject script
-    local FileName = "JDRS/AutoExecute"
+    local FileName = "AVH/AutoExecute"
     if ChangedValue then
         if not isfile(FileName) then
             writefile(FileName, "")
         end
         if not SV.AlreadyQueued then
             if EF.Queue then
-                EF.Queue([[loadstring(game:HttpGet("https://raw.githubusercontent.com/justdoingrandomstuff/World-Zero/main/autofarm"))()]])
+                EF.Queue([[loadstring(game:HttpGet("https://raw.githubusercontent.com/arveliohub/World-Zero/main/autofarm"))()]])
             end
         end
     else
@@ -6990,8 +6990,8 @@ end
 SetGlobal("get attack data")
 if IsDungeon and not KillSwitch then
     local Success, Result = pcall(function()
-        ClassSkills = SaveScriptToFiles("https://raw.githubusercontent.com/Veltrinix/oldobsidianlibrary/main/c", "C", 5.4)
-        PetSkills = SaveScriptToFiles("https://raw.githubusercontent.com/Veltrinix/oldobsidianlibrary/main/p", "P", 4.5)
+        ClassSkills = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/oldobsidianlibrary/main/c", "C", 5.4)
+        PetSkills = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/oldobsidianlibrary/main/p", "P", 4.5)
         if ClassSkills and PetSkills then
             Class = GetPlayerClass()
             if Class ~= nil then
@@ -7006,7 +7006,7 @@ if IsDungeon and not KillSwitch then
             end
         else
             warn(string.format(
-                "JDRS: Unable to get skill data. Check variables below\nClass data: %*\nPet data: %*",
+                "AVH: Unable to get skill data. Check variables below\nClass data: %*\nPet data: %*",
                 ClassSkills and "Yes" or "No", PetSkills and "Yes" or "No"
             ))
         end
@@ -7023,7 +7023,7 @@ if not IsMainMenu then
     end)
     if not Success then
         SV.CanRequire = nil
-        print("JDRS: executor doesn't support require(). Applying fixes.")
+        print("AVH: executor doesn't support require(). Applying fixes.")
     else
         SV.CanRequire = true
     end
@@ -7262,7 +7262,7 @@ if IsDungeon then
                             CreateHookOnFunction(SV.HeavenDisplayHook, true)
                         end)
                         if not Success then
-                            print("JDRS: executor can't disable loot screen")
+                            print("AVH: executor can't disable loot screen")
                         end
                     end
                     local SpawnChest = Remotes:WaitForChild("Chests_SpawnChest", math.huge)
@@ -7645,7 +7645,7 @@ end
 --    PlayerCharacter = LocalPlayer.Character
 --    PlayerCollider = PlayerCharacter:WaitForChild("Collider")
 --    PlayerRoot = PlayerCharacter:WaitForChild("HumanoidRootPart")
---    print("JDRS: local player character found")
+--    print("AVH: local player character found")
 --end
 
 SetGlobal("prevent falling part")
@@ -7694,7 +7694,7 @@ if IsTower and SV.CanRequire and EF.Hook and EF.NewClosure then
         CreateHookOnFunction(DisplayItem, true)
     end)
     if not Success then
-        print("JDRS: executor can't disable loot screen")
+        print("AVH: executor can't disable loot screen")
     end
 end
 
@@ -7780,7 +7780,7 @@ function CleanUpScript()
     end
     if DC then
         if EF.Queue then
-            local FileName = "JDRS/AutoExecute"
+            local FileName = "AVH/AutoExecute"
             if isfile(FileName) then
                 delfile(FileName)
                 EF.ClearQueue()
@@ -7880,7 +7880,7 @@ SetGlobal("loading configs")
 SaveManager:SetLibrary(Library)
 SaveManager:IgnoreThemeSettings()
 SaveManager:SetIgnoreIndexes({ "MenuKeybind" })
-SaveManager:SetFolder("JDRS/saved_configs")
+SaveManager:SetFolder("AVH/saved_configs")
 SaveManager:BuildConfigSection(ConfigTab)
 SaveManager:LoadAutoloadConfig()
 

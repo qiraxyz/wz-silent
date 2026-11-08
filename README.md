@@ -1,12 +1,14 @@
 # wz-hub
 
-Script hub Roblox untuk game **World Zero** (GameId: `985731078`), dibuat oleh
-`justdoingrandomstuff`. Ditulis dalam **Luau** dan dirancang untuk dijalankan
-melalui executor (menggunakan `getgenv`, `cloneref`, `protectgui`, dll.).
+Script hub Roblox untuk game **World Zero** (GameId: `985731078`), di-*maintain*
+oleh **arveliohub** (source original dibuat oleh `justdoingrandomstuff`).
+Ditulis dalam **Luau** dan dirancang untuk dijalankan melalui executor
+(menggunakan `getgenv`, `cloneref`, `protectgui`, dll.).
 
-> Catatan: sebelum restrukturisasi, file-file ini tidak memiliki ekstensi.
-> Restrukturisasi ini murni penataan ulang (copy byte-per-byte) — tidak ada
-> satu baris kode pun yang diubah.
+> Catatan restrukturisasi: file asli tidak punya ekstensi dan sekarang ditata
+> di bawah `src/` dengan nama `.luau`. Rebranding (nov 2026): prefix cache/log
+> `JDRS` → `AVH`, fetch runtime pindah ke repos `arveliohub`, footer + invite
+> discord diperbarui.
 
 ## Struktur Proyek
 
@@ -64,7 +66,7 @@ extension, Cobalt/Dex (tombol debug user-triggered).
 Contoh distribusi (host `dist/wz-hub.luau` di repo GitHub, lalu):
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/<user>/<repo>/main/dist/wz-hub.luau"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/arveliohub/wz-hub/main/dist/wz-hub.luau"))()
 ```
 
 ## Format Data

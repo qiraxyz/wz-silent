@@ -40,6 +40,11 @@ checks = {
     "main.luau included": "_G.ScriptRunning" in d,
     "__define shim present": "__define(" in d,
     "old util excluded": "UtilObfuscated" not in d,
+    "rebrand: no JDRS prefix": "JDRS" not in d,
+    "rebrand: owner = arveliohub": "arveliohub" in d,
+    "rebrand: new discord invite": "discord.gg/782gpXHVvd" in d,
+    "rebrand: dual credit footer": 'Footer = "Script made by: arveliohub (original by justdoingrandomstuff)"' in d,
+    "rebrand: no stray old owner refs": d.count("justdoingrandomstuff") == 1,
     "no double define": list(re.findall(r'__define\("(\w+)"', d)).count("ClassData") == 1,
 }
 for label, ok in checks.items():
@@ -58,11 +63,11 @@ for name, rel in [("ClassData", "data/ClassData.luau"), ("PetData", "data/PetDat
 # Byte-exact main section check: rebuild our own patched main and compare
 main_src = open(os.path.join("src", "main.luau"), encoding="utf-8", newline="").read()
 patched = main_src.replace(
-    '    Library = SaveScriptToFiles("https://raw.githubusercontent.com/justdoingrandomstuff/old_obsidian_library/main/old_library", "L", 1)',
+    '    Library = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/old_obsidian_library/main/old_library", "L", 1)',
     '    Library = __require("ObsidianOld") -- [bundle] embedded (was: legacy UI lib fetch)',
 ).replace(
-    '        ClassSkills = SaveScriptToFiles("https://raw.githubusercontent.com/Veltrinix/oldobsidianlibrary/main/c", "C", 5.4)\n'
-    '        PetSkills = SaveScriptToFiles("https://raw.githubusercontent.com/Veltrinix/oldobsidianlibrary/main/p", "P", 4.5)',
+    '        ClassSkills = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/oldobsidianlibrary/main/c", "C", 5.4)\n'
+    '        PetSkills = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/oldobsidianlibrary/main/p", "P", 4.5)',
     '        ClassSkills = __require("ClassData") -- [bundle] embedded (was: Veltrinix c fetch)\n'
     '        PetSkills = __require("PetData") -- [bundle] embedded (was: Veltrinix p fetch)',
 )

@@ -24,13 +24,13 @@ MAIN = os.path.join("src", "main.luau")
 PATCHES = [
     # Bundled old UI library instead of GitHub fetch
     (
-        '    Library = SaveScriptToFiles("https://raw.githubusercontent.com/justdoingrandomstuff/old_obsidian_library/main/old_library", "L", 1)',
+        '    Library = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/old_obsidian_library/main/old_library", "L", 1)',
         '    Library = __require("ObsidianOld") -- [bundle] embedded (was: legacy UI lib fetch)',
     ),
     # Bundled class / pet data instead of GitHub fetches
     (
-        '        ClassSkills = SaveScriptToFiles("https://raw.githubusercontent.com/Veltrinix/oldobsidianlibrary/main/c", "C", 5.4)\n'
-        '        PetSkills = SaveScriptToFiles("https://raw.githubusercontent.com/Veltrinix/oldobsidianlibrary/main/p", "P", 4.5)',
+        '        ClassSkills = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/oldobsidianlibrary/main/c", "C", 5.4)\n'
+        '        PetSkills = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/oldobsidianlibrary/main/p", "P", 4.5)',
         '        ClassSkills = __require("ClassData") -- [bundle] embedded (was: Veltrinix c fetch)\n'
         '        PetSkills = __require("PetData") -- [bundle] embedded (was: Veltrinix p fetch)',
     ),
