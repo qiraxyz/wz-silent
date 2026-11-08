@@ -1,0 +1,6 @@
+# JetBrains IDE config
+.idea/
+
+# Editor / OS noise
+*.swp
+Thumbs.db
