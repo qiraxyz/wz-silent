@@ -60,9 +60,16 @@ for name, rel in [("ClassData", "data/ClassData.luau"), ("PetData", "data/PetDat
     check(f"{name} embedded verbatim", ok and segment_has_code)
     occurrences = d.count('__define("{}"'.format(name))
     check(f"{name} defined exactly once", occurrences == 1)
-# Byte-exact main section check: rebuild our own patched main and compare
-main_src = open(os.path.join("src", "main.luau"), encoding="utf-8", newline="").read()
-patched = main_src.replace(
+# Byte-exact main section check: reassemble main from module files, patch,
+# and compare with what the bundle contains.
+patched = ""
+for p in [os.path.join("src", "main", n + ".luau") for n in [
+    "01-bootstrap", "02-error-gui", "03-executor-env", "04-game-context",
+    "05-messaging", "06-storage", "07-hooks", "08-dungeon-flow", "09-items",
+    "10-ui-window", "11-ui-functions", "12-dungeon-runtime", "13-finalization",
+]]:
+    patched += open(p, encoding="utf-8", newline="").read()
+patched = patched.replace(
     '    Library = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/old_obsidian_library/main/old_library", "L", 1)',
     '    Library = __require("ObsidianOld") -- [bundle] embedded (was: legacy UI lib fetch)',
 ).replace(

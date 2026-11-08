@@ -18,7 +18,24 @@ MODULES = [
     ("ObsidianOld", os.path.join("src", "library", "ObsidianOld.luau")),
 ]
 
-MAIN = os.path.join("src", "main.luau")
+MAIN_MODULES = [
+    "01-bootstrap",      # GameId killswitch, anti double-run, SetGlobal, MakeGuiElement
+    "02-error-gui",      # EF + MakeErrorGui system
+    "03-executor-env",   # executor functions, ReturnService, RS paths, shared scripts
+    "04-game-context",   # game variables, SV/ISV setup, autoexecute, locations
+    "05-messaging",      # RequestMessage webhook, SaveErrorToFile, ignore dates
+    "06-storage",        # SaveScriptToFiles, script tables, format utils, ping checks
+    "07-hooks",          # CreateHookOnFunction, MobScanner
+    "08-dungeon-flow",   # pings, difficulty/lives/party, replay/rejoin/restart, chests, quests
+    "09-items",          # rarity, equip, coins, guild, shops, mass sell
+    "10-ui-window",      # toggles, Obsidian library, window + all tabs
+    "11-ui-functions",   # tab functions (general/event/class/dungeon/guild/shop/misc)
+    "12-dungeon-runtime",# attack data, mission hooks, teleport parts, spawn
+    "13-finalization",   # cleanup, save manager, configs, toggle menu, leaderboard
+]
+# Assembling these files in order must reproduce the original monolithic
+# main.luau byte-for-byte (see tools/split_main.py); cut lines must not change.
+MAIN = [os.path.join("src", "main", name + ".luau") for name in MAIN_MODULES]
 
 # Exact replacements applied to main.luau (each must occur exactly once)
 PATCHES = [
@@ -103,7 +120,7 @@ def main():
         parts.append("end)\n")
         parts.append("-- ================ end module: {} ================\n".format(name))
 
-    main_code = read(MAIN)
+    main_code = "".join(read(p) for p in MAIN)
     for old, new in PATCHES:
         count = main_code.count(old)
         assert count == 1, "expected exactly 1 occurrence, got {}: {!r}".format(
