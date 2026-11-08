@@ -45,6 +45,8 @@ checks = {
     "rebrand: new discord invite": "discord.gg/782gpXHVvd" in d,
     "rebrand: dual credit footer": 'Footer = "Script made by: arveliohub (original by justdoingrandomstuff)"' in d,
     "rebrand: no stray old owner refs": d.count("justdoingrandomstuff") == 1,
+    "debug: window exposed": "_G.AVH_DebugWindow = Window" in d,
+    "debug: module applied": "AVH debug tools" in d and "AVHSpyMasterToggle" in d,
     "no double define": list(re.findall(r'__define\("(\w+)"', d)).count("ClassData") == 1,
 }
 for label, ok in checks.items():
@@ -67,6 +69,7 @@ for p in [os.path.join("src", "main", n + ".luau") for n in [
     "01-bootstrap", "02-error-gui", "03-executor-env", "04-game-context",
     "05-messaging", "06-storage", "07-hooks", "08-dungeon-flow", "09-items",
     "10-ui-window", "11-ui-functions", "12-dungeon-runtime", "13-finalization",
+    "14-debug-tools",
 ]]:
     patched += open(p, encoding="utf-8", newline="").read()
 patched = patched.replace(
@@ -77,6 +80,9 @@ patched = patched.replace(
     '        PetSkills = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/oldobsidianlibrary/main/p", "P", 4.5)',
     '        ClassSkills = __require("ClassData") -- [bundle] embedded (was: Veltrinix c fetch)\n'
     '        PetSkills = __require("PetData") -- [bundle] embedded (was: Veltrinix p fetch)',
+).replace(
+    "Window:SetCornerRadius(20)",
+    "Window:SetCornerRadius(20)\n_G.AVH_DebugWindow = Window -- [bundle] expose main window to debug tools",
 )
 token = "-- ================ main.luau"
 idx = d.find(token)

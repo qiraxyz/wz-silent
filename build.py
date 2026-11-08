@@ -32,6 +32,7 @@ MAIN_MODULES = [
     "11-ui-functions",   # tab functions (general/event/class/dungeon/guild/shop/misc)
     "12-dungeon-runtime",# attack data, mission hooks, teleport parts, spawn
     "13-finalization",   # cleanup, save manager, configs, toggle menu, leaderboard
+    "14-debug-tools",    # [bundle-only] AVH debug tools tab (spy, endpoint picker, logging)
 ]
 # Assembling these files in order must reproduce the original monolithic
 # main.luau byte-for-byte (see tools/split_main.py); cut lines must not change.
@@ -50,6 +51,11 @@ PATCHES = [
         '        PetSkills = SaveScriptToFiles("https://raw.githubusercontent.com/arveliohub/oldobsidianlibrary/main/p", "P", 4.5)',
         '        ClassSkills = __require("ClassData") -- [bundle] embedded (was: Veltrinix c fetch)\n'
         '        PetSkills = __require("PetData") -- [bundle] embedded (was: Veltrinix p fetch)',
+    ),
+    # [bundle-only] expose the main window so the debug tools module can attach its tab
+    (
+        "Window:SetCornerRadius(20)",
+        "Window:SetCornerRadius(20)\n_G.AVH_DebugWindow = Window -- [bundle] expose main window to debug tools",
     ),
 ]
 
@@ -83,6 +89,9 @@ def main():
 
     Patched fetch sites in main.luau -> replaced with bundled __require:
         - the legacy UI library fetch site
+
+    Bundle-only changes (14-debug-tools.luau, AVH debug tools):
+        - main window exposed as _G.AVH_DebugWindow so the Debug tab can attach
 ]]
 """
 
