@@ -1,10 +1,11 @@
 # Ad-hoc Luau syntax check for the debug tools module: Lua 5.4 load() with a
 # mechanical for-in -> pairs() rewrite (parse-only, generalised iteration).
 import re
+import sys
 
 from lupa import lua54
 
-path = r"src\main\14-debug-tools.luau"
+path = sys.argv[1] if len(sys.argv) > 1 else r"src\main\14-debug-tools.luau"
 src = open(path, encoding="utf-8").read()
 
 lines = src.split("\n")

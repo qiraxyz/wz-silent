@@ -69,7 +69,7 @@ for p in [os.path.join("src", "main", n + ".luau") for n in [
     "01-bootstrap", "02-error-gui", "03-executor-env", "04-game-context",
     "05-messaging", "06-storage", "07-hooks", "08-dungeon-flow", "09-items",
     "10-ui-window", "11-ui-functions", "12-dungeon-runtime", "13-finalization",
-    "14-debug-tools",
+    "14-debug-tools", "15-trading",
 ]]:
     patched += open(p, encoding="utf-8", newline="").read()
 patched = patched.replace(

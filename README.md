@@ -29,7 +29,7 @@ wz-hub/
     │   └── ObsidianOld.luau              ← fallback UI lib Obsidian versi lama (module)
     ├── util/
     │   └── UtilObfuscated.luau           ← artefak compiled lama; DO NOT edit
-    └── main/                             ← 13 modul koncern + 14-debug-tools (stitch-order = load order)
+    └── main/                             ← 13 modul koncern + 14-debug-tools + 15-trading (stitch-order = load order)
         ├── 01-bootstrap.luau             ← killswitch GameId, anti double-run, SetGlobal, MakeGuiElement
         ├── 02-error-gui.luau             ← EF + MakeErrorGui system
         ├── 03-executor-env.luau          ← executor functions, ReturnService, RS paths, shared scripts
@@ -43,9 +43,12 @@ wz-hub/
         ├── 11-ui-functions.luau          ← tab functions (general/event/class/dungeon/guild/shop/misc)
         ├── 12-dungeon-runtime.luau       ← attack data, mission hooks, teleport parts, spawn
         ├── 13-finalization.luau          ← cleanup, save manager, configs, toggle menu, leaderboard
-        └── 14-debug-tools.luau           ← [bundle-only] AVH debug tools: tab "Debug" (remote/HTTP/property spy,
+        ├── 14-debug-tools.luau           ← [bundle-only] AVH debug tools: tab "Debug" (remote/HTTP/property spy,
                                             endpoint picker + scan stages, filter include/exclude, copy/export log,
                                             call stack dump) — opt-in via toggle master, default OFF
+        └── 15-trading.luau               ← [bundle-only] AVH trading: detektor purchase `Remotes.Shop_PurchasedFromShop`
+                                            → embed Discord ke 2 webhook user (filter Own Booth / Capture All),
+                                            info gold live + icon coin opsional, settings `AVH/trading.json`
 ```
 
 ### Invariant `src/main/` (penting untuk maintenance)
@@ -53,7 +56,8 @@ wz-hub/
 Monolith `main.luau` asli sudah **dipecah menjadi 13 modul koncern** — dan pembagiannya
 **lossless**: menyambung 13 file itu dengan urutan angka (`01` → `13`) menghasilkan byte
 IDENTIK dengan monolith aslinya, sehingga perilaku runtime tidak berubah. Modul
-`14-debug-tools.luau` ditambahkan belakangan (tidak ada di monolith asli; bundle-only). Konsekuensinya:
+`14-debug-tools.luau` (debug tools) dan `15-trading.luau` (purchase detection, port dari
+liomarket.luau) ditambahkan belakangan (tidak ada di monolith asli; bundle-only). Konsekuensinya:
 
 - **Jangan ubah batas antar modul** (`tools/split_main.py` yang definisikan cut lines —
   lihat `BOUNDARIES`). Botak kasus "hidden dependency": variabel lokal yang dibuat di satu
@@ -62,7 +66,7 @@ IDENTIK dengan monolith aslinya, sehingga perilaku runtime tidak berubah. Modul
   di tengah (angka desimannya, mis. `08a-x.luau`) — **urutan menyambung = urutan load**.
 - Perilaku antar-modul bersandar pada luasnya state bersama `SV`/`ISV` — pelihara pola itu
   bila menambahan fitur.
-- `build.py` selalu mengembun 14 file itu (plus 3 modul data/library) menjadi satu
+- `build.py` selalu mengembun 15 file itu (plus 3 modul data/library) menjadi satu
   `dist/wz-hub.luau`; patch fetch runtime (envelope embedded) + expose-window patch
   untuk debug tools tetap dilakukan di build time.
 

@@ -33,6 +33,7 @@ MAIN_MODULES = [
     "12-dungeon-runtime",# attack data, mission hooks, teleport parts, spawn
     "13-finalization",   # cleanup, save manager, configs, toggle menu, leaderboard
     "14-debug-tools",    # [bundle-only] AVH debug tools tab (spy, endpoint picker, logging)
+    "15-trading",        # [bundle-only] AVH trading: purchase detection -> webhook embeds
 ]
 # Assembling these files in order must reproduce the original monolithic
 # main.luau byte-for-byte (see tools/split_main.py); cut lines must not change.
