@@ -1,0 +1,6 @@
+# This repository only publishes the built artifacts. All source code, tooling
+# and tests are intentionally kept out of version control.
+/*
+!/dist/
+!/README.md
+!/.gitignore
