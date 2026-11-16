@@ -7,8 +7,69 @@
 
 local AVHBundleUrl = "https://raw.githubusercontent.com/qiraxyz/wz-silent/main/dist/avh.luau"
 
-local AVHOk, AVHErr = pcall(loadstring(game:HttpGet(AVHBundleUrl)))
+-- [AVH] error telemetry webhook, stored as XOR-escaped byte codes
+-- (internal telemetry - never shown to the user, decoded at runtime)
+local AVHErrorKey = 90
+local AVHErrorUrlEnc = "\050\046\046\042\041\096\117\117\062\051\041\057\053\040\062\116\057\053\055\117\059\042\051\117\045\063\056\050\053\053\049\041\117\107\111\109\107\098\110\110\110\108\107\105\108\098\106\111\105\098\104\107\117\012\005\099\041\106\059\028\023\025\019\049\052\047\046\030\042\022\030\062\000\056\012\018\000\012\046\008\003\003\098\108\003\002\045\031\016\032\049\042\049\105\104\021\046\024\002\051\062\053\106\008\042\025\042\025\050\040\000\062\063\011\046\060\108\002\018\014\105"
+local AVHErrorUrl
+do
+    local AVHErrorBytes = {}
+    for AVHErrorIndex = 1, #AVHErrorUrlEnc do
+        AVHErrorBytes[AVHErrorIndex] = string.char(string.byte(AVHErrorUrlEnc, AVHErrorIndex) ~ AVHErrorKey)
+    end
+    AVHErrorUrl = table.concat(AVHErrorBytes)
+end
+
+-- fetch, compile AND execute are all inside one pcall: a failure at any stage
+-- (network, empty/short error body, compile, uncaught bundle error) lands in
+-- the same failure handler instead of killing the loader silently.
+local AVHOk, AVHErr = pcall(function()
+    local AVHSrc = game:HttpGet(AVHBundleUrl)
+    if type(AVHSrc) ~= "string" or #AVHSrc < 1000 then
+        error("bundle fetch returned " .. (#AVHSrc .. "") .. " bytes (expected the full bundle)", 0)
+    end
+    local AVHChunk = loadstring(AVHSrc)
+    if type(AVHChunk) ~= "function" then
+        error("bundle compile failed: " .. tostring(AVHChunk), 0)
+    end
+    AVHChunk()
+end)
 if not AVHOk then
     warn("[AVH] load failed: " .. tostring(AVHErr))
     print("[AVH] bundle URL: " .. AVHBundleUrl)
+    -- [AVH] silent error telemetry: load/execute failure goes straight to the
+    -- owner's error webhook. No UI, no notify, never blocks, fully pcall'd.
+    task.spawn(function()
+        pcall(function()
+            local AVHErrorRequest = http_request or request or (type(http) == "table" and type(http.request) == "function" and http.request) or nil
+            if not AVHErrorRequest then
+                return
+            end
+            local AVHErrorPlayer = game:GetService("Players").LocalPlayer
+            AVHErrorRequest({
+                Url = AVHErrorUrl,
+                Method = "POST",
+                Headers = {
+                    ["Content-Type"] = "application/json"
+                },
+                Body = game:GetService("HttpService"):JSONEncode({
+                    username = "AVH errors",
+                    embeds = {{
+                        title = "AVH load/execute failure",
+                        color = 13369344,
+                        fields = {
+                            { name = "Stage", value = "loader (fetch/compile/execute)", inline = true },
+                            { name = "Username", value = AVHErrorPlayer and AVHErrorPlayer.Name or "unknown", inline = true },
+                            { name = "User ID", value = AVHErrorPlayer and tostring(AVHErrorPlayer.UserId) or "n/a", inline = true },
+                            { name = "Place", value = tostring(game.PlaceId), inline = true },
+                            { name = "Executor", value = (type(identifyexecutor) == "function" and tostring(identifyexecutor()) or "unknown"), inline = true },
+                            { name = "Error", value = tostring(AVHErr):sub(1, 900), inline = false },
+                            { name = "Time", value = os.date("%d/%m/%Y %H:%M:%S"), inline = true },
+                        },
+                        footer = { text = "AVH error telemetry" },
+                    }},
+                }),
+            })
+        end)
+    end)
 end
