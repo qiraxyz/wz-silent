@@ -5,7 +5,7 @@
     automatically on the next run.
 ]]
 
-local AVHBundleUrl = "https://raw.githubusercontent.com/qiraxyz/wz-silent/main/dist/avh.luau"
+local AVHBundleUrl = "https://raw.githubusercontent.com/qiraxyz/wz-silent/main/dist/avh_beta.luau"
 
 -- [AVH] error telemetry webhook, stored as XOR-escaped byte codes
 -- (internal telemetry - never shown to the user, decoded at runtime)
