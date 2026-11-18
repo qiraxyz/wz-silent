@@ -5,9 +5,9 @@
     automatically on the next run.
 ]]
 
-local AVHBundleUrl = "https://world-zero-hub.liomarket.store/beta"
+local AVHBundleUrl = "https://world-zero-hub.liomarket.store"
 -- [AVH] fallback url, used only when the primary fetch fails
-local AVHBundleUrlFallback = "https://raw.githubusercontent.com/qiraxyz/wz-silent/main/dist/avh_beta.luau"
+local AVHBundleUrlFallback = "https://raw.githubusercontent.com/qiraxyz/wz-silent/main/dist/avh_key.luau"
 
 -- [AVH] error telemetry webhook, stored as XOR-escaped byte codes
 -- (internal telemetry - never shown to the user, decoded at runtime)
