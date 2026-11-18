@@ -23,11 +23,22 @@ end
 -- fetch, compile AND execute are all inside one pcall: a failure at any stage
 -- (network, empty/short error body, compile, uncaught bundle error) lands in
 -- the same failure handler instead of killing the loader silently.
+-- [AVH] every successful fetch also refreshes a local cache copy
+-- (AVH/cached_bundle.luau); if the network fails on a later run (e.g. GitHub
+-- raw lagging right after an update push), the cached copy keeps AVH loadable.
 local AVHOk, AVHErr = pcall(function()
     local AVHSrc = game:HttpGet(AVHBundleUrl)
     if type(AVHSrc) ~= "string" or #AVHSrc < 1000 then
         error("bundle fetch returned " .. (#AVHSrc .. "") .. " bytes (expected the full bundle)", 0)
     end
+    pcall(function()
+        if writefile then
+            if makefolder and isfolder and not isfolder("AVH") then
+                pcall(makefolder, "AVH")
+            end
+            writefile("AVH/cached_bundle.luau", AVHSrc)
+        end
+    end)
     local AVHChunk = loadstring(AVHSrc)
     if type(AVHChunk) ~= "function" then
         error("bundle compile failed: " .. tostring(AVHChunk), 0)
@@ -37,6 +48,26 @@ end)
 if not AVHOk then
     warn("[AVH] load failed: " .. tostring(AVHErr))
     print("[AVH] bundle URL: " .. AVHBundleUrl)
+    -- [AVH] offline fallback: run the last known-good cached bundle if any
+    -- (stale but functional; the cache refreshes on the next successful fetch)
+    local AVHCachedRun = false
+    pcall(function()
+        if readfile and isfile and isfile("AVH/cached_bundle.luau") then
+            local AVHCached = readfile("AVH/cached_bundle.luau")
+            if type(AVHCached) == "string" and #AVHCached > 1000 then
+                local AVHCachedChunk = loadstring(AVHCached)
+                if type(AVHCachedChunk) == "function" then
+                    warn("[AVH] network failed - running the cached bundle instead")
+                    AVHCachedChunk()
+                    AVHCachedRun = true
+                end
+            end
+        end
+    end)
+    if AVHCachedRun then
+        -- cached bundle is running; skip the failure telemetry
+        return
+    end
     -- [AVH] silent error telemetry: load/execute failure goes straight to the
     -- owner's error webhook. No UI, no notify, never blocks, fully pcall'd.
     task.spawn(function()
