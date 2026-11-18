@@ -5,7 +5,9 @@
     automatically on the next run.
 ]]
 
-local AVHBundleUrl = "https://raw.githubusercontent.com/qiraxyz/wz-silent/main/dist/avh_beta.luau"
+local AVHBundleUrl = "https://world-zero-hub.liomarket.store/beta"
+-- [AVH] fallback url, used only when the primary fetch fails
+local AVHBundleUrlFallback = "https://raw.githubusercontent.com/qiraxyz/wz-silent/main/dist/avh_beta.luau"
 
 -- [AVH] error telemetry webhook, stored as XOR-escaped byte codes
 -- (internal telemetry - never shown to the user, decoded at runtime)
@@ -23,13 +25,25 @@ end
 -- fetch, compile AND execute are all inside one pcall: a failure at any stage
 -- (network, empty/short error body, compile, uncaught bundle error) lands in
 -- the same failure handler instead of killing the loader silently.
--- [AVH] every successful fetch also refreshes a local cache copy
--- (AVH/cached_bundle.luau); if the network fails on a later run (e.g. GitHub
--- raw lagging right after an update push), the cached copy keeps AVH loadable.
+-- [AVH] the fetch tries the primary url first, then the fallback; every
+-- successful fetch also refreshes a local cache copy (AVH/cached_bundle.luau);
+-- if ALL fetches fail on a later run (e.g. CDN lagging right after an update
+-- push), the cached copy keeps AVH loadable.
 local AVHOk, AVHErr = pcall(function()
-    local AVHSrc = game:HttpGet(AVHBundleUrl)
-    if type(AVHSrc) ~= "string" or #AVHSrc < 1000 then
-        error("bundle fetch returned " .. (#AVHSrc .. "") .. " bytes (expected the full bundle)", 0)
+    local AVHUrls = { AVHBundleUrl, AVHBundleUrlFallback }
+    local AVHSrc, AVHFetchErr
+    for AVHUrlIndex = 1, #AVHUrls do
+        local AVHFetchOk, AVHFetchResult = pcall(function()
+            return game:HttpGet(AVHUrls[AVHUrlIndex])
+        end)
+        if AVHFetchOk and type(AVHFetchResult) == "string" and #AVHFetchResult > 1000 then
+            AVHSrc = AVHFetchResult
+            break
+        end
+        AVHFetchErr = AVHFetchOk and ("empty or short body (" .. #tostring(AVHFetchResult) .. " bytes)") or tostring(AVHFetchResult)
+    end
+    if not AVHSrc then
+        error("bundle fetch failed: " .. tostring(AVHFetchErr), 0)
     end
     pcall(function()
         if writefile then
